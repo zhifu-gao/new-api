@@ -1,5 +1,5 @@
 {
-  "new_api": "c0d450f934cb0386cc4820af5bb395539643ec41",
+  "new_api": "40dffdf880e33396c7bb2b34a9c54e86f72c6176",
   "funasr": "45c31a1b4c6e9b038448b69596bb191d365a28c6",
   "settings": {
     "type": 58,
@@ -9,6 +9,7 @@
     "rateHz": 24000,
     "audio": "PCM16 mono"
   },
+  "reservationTest": "360 ms per append. With 15 available, reserve 10 and reject the next 10. Balances are [remaining, used]. Log rows are [model, quota, input, output]. Per-request price is 0.001.",
   "replays": {
     "samples": [
       {
@@ -113,5 +114,82 @@
         0
       ]
     ]
-  }
+  },
+  "reservationCases": {
+    "wallet starts at 15": {
+      "wallet": [
+        5,
+        10
+      ],
+      "token": [
+        9999990,
+        10
+      ],
+      "logs": [
+        [
+          "funasr-2pass",
+          10,
+          10,
+          0
+        ]
+      ]
+    },
+    "token starts at 15": {
+      "wallet": [
+        9999990,
+        10
+      ],
+      "token": [
+        5,
+        10
+      ],
+      "logs": [
+        [
+          "funasr-2pass",
+          10,
+          10,
+          0
+        ]
+      ]
+    },
+    "disconnect after first append": {
+      "wallet": [
+        9999990,
+        10
+      ],
+      "token": [
+        9999990,
+        10
+      ],
+      "logs": [
+        [
+          "funasr-2pass",
+          10,
+          10,
+          0
+        ]
+      ]
+    },
+    "per-request price, two appends": {
+      "wallet": [
+        9999500,
+        500
+      ],
+      "token": [
+        9999500,
+        500
+      ],
+      "logs": [
+        [
+          "funasr-2pass",
+          500,
+          20,
+          0
+        ]
+      ]
+    }
+  },
+  "invalidInput": "An empty commit, odd PCM16 byte count, a binary frame and unsupported events do not debit the wallet or token.",
+  "build": "Production frontend embedded in gateway. CPU inference on loopback.",
+  "checks": "Go relay, Advanced Custom, OpenAI, service, RelayKit, TokenKit and PluginKit tests passed. 115 channel frontend tests passed. Full make test encountered temporary directory cleanup failures in controller and middleware, also reproduced on the base revision. The controller package timed out after 10 minutes."
 }
