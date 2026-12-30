@@ -1,0 +1,117 @@
+{
+  "new_api": "c0d450f934cb0386cc4820af5bb395539643ec41",
+  "funasr": "45c31a1b4c6e9b038448b69596bb191d365a28c6",
+  "settings": {
+    "type": 58,
+    "modelRatio": 1,
+    "model": "funasr-2pass",
+    "converter": "openai_realtime_to_funasr_2pass",
+    "rateHz": 24000,
+    "audio": "PCM16 mono"
+  },
+  "replays": {
+    "samples": [
+      {
+        "sample": "demo",
+        "seconds": 5.546708333333333,
+        "frame_ms": 360,
+        "early": 7,
+        "drafts": 7,
+        "texts": [
+          "欢迎大家来体验达摩院推出的语音识别模型。"
+        ],
+        "timestamps": [
+          19
+        ],
+        "speaker": [
+          "unknown"
+        ],
+        "tokens": 154
+      },
+      {
+        "sample": "pair",
+        "seconds": 12.093416666666666,
+        "frame_ms": 201,
+        "early": 0,
+        "drafts": 15,
+        "texts": [
+          "欢迎大家来体验达摩院推出的语音识别模型。",
+          "欢迎大家来体验达摩院推出的语音识别模型。"
+        ],
+        "timestamps": [
+          19,
+          19
+        ],
+        "speaker": [
+          "unknown",
+          "unknown"
+        ],
+        "tokens": 335
+      },
+      {
+        "sample": "silence",
+        "seconds": 1.0,
+        "frame_ms": 97,
+        "early": 0,
+        "drafts": 0,
+        "texts": [],
+        "timestamps": [],
+        "speaker": [],
+        "tokens": 27
+      },
+      {
+        "sample": "demo",
+        "seconds": 5.546708333333333,
+        "frame_ms": 37,
+        "early": 0,
+        "drafts": 7,
+        "texts": [
+          "欢迎大家来体验达摩院推出的语音识别模型。"
+        ],
+        "timestamps": [
+          19
+        ],
+        "speaker": [
+          "unknown"
+        ],
+        "tokens": 154
+      }
+    ],
+    "db": "3.45.1",
+    "wallet": [
+      670,
+      670,
+      4
+    ],
+    "token": [
+      670,
+      670
+    ],
+    "logs": [
+      [
+        "funasr-2pass",
+        154,
+        154,
+        0
+      ],
+      [
+        "funasr-2pass",
+        335,
+        335,
+        0
+      ],
+      [
+        "funasr-2pass",
+        27,
+        27,
+        0
+      ],
+      [
+        "funasr-2pass",
+        154,
+        154,
+        0
+      ]
+    ]
+  }
+}
